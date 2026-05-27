@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeting - EnawegaMeets</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/meeting.css">
+  <link rel="stylesheet" href="../css/dark-mode.css">
+</head>
+<body>
+  <div id="lobbyScreen" class="lobby-screen hidden">
+    <div class="lobby-card">
+      <div class="lobby-avatar" id="lobbyAvatar">E</div>
+      <h2>Ready to join?</h2>
+      <p class="lobby-sub" id="lobbyRoomDisplay">Meeting · <strong>---</strong></p>
+      <div class="lobby-preview">
+        <video id="lobbyVideo" autoplay playsInline muted></video>
+      </div>
+      <div class="lobby-controls">
+        <button id="lobbyMic" class="lobby-ctrl on" title="Toggle microphone">&#127908;</button>
+        <button id="lobbyCam" class="lobby-ctrl on" title="Toggle camera">&#128249;</button>
+      </div>
+      <button id="joinNowBtn" class="btn btn-primary btn-lg btn-block">Join Now</button>
+    </div>
+  </div>
+
+  <div id="meetingRoom" class="meeting-container">
+    <div class="meeting-topbar">
+      <div class="topbar-left">
+        <div class="room-info">
+          <span class="label">Meeting</span>
+          <span class="code" id="roomCodeDisplay">---</span>
+          <button id="copyRoomCode" class="copy-btn" title="Copy meeting code">&#128203;</button>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <span class="timer" id="meetingTimer">00:00</span>
+        <span class="participant-count">&#128101; <span id="participantCount">1</span></span>
+      </div>
+      <div class="topbar-right">
+        <button id="toggleChatPanel" class="topbar-btn" title="Chat">&#128172;</button>
+        <button id="toggleParticipantsPanel" class="topbar-btn" title="Participants">&#128101;</button>
+        <button id="toggleFilesPanel" class="topbar-btn" title="Files">&#128230;</button>
+        <button id="openWhiteboardBtn" class="topbar-btn" title="Whiteboard">&#9998;</button>
+      </div>
+    </div>
+
+    <div class="meeting-main">
+      <div class="video-grid" id="videoGrid">
+        <div class="video-placeholder">
+          <div class="icon">&#128249;</div>
+          <p>Your video will appear here</p>
+        </div>
+      </div>
+
+      <div class="side-panel" id="sidePanel">
+        <div class="panel-header">
+          <h3 id="panelTitle">Chat</h3>
+          <button id="closePanel" class="close-btn">&times;</button>
+        </div>
+        <div class="panel-content" id="panelContent">
+          <div id="chatView">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="typing-indicator" id="typingIndicator"></div>
+            <div class="chat-input-area">
+              <input type="text" id="chatInput" placeholder="Send a message...">
+              <button id="sendChatBtn" class="btn btn-primary btn-sm">Send</button>
+            </div>
+          </div>
+          <div id="participantsView" class="hidden"></div>
+          <div id="filesView" class="hidden">
+            <div class="file-upload-row">
+              <input type="file" id="fileInput">
+              <button id="uploadFileBtn" class="btn btn-primary btn-sm">Upload</button>
+            </div>
+            <div class="file-list" id="filesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meeting-controls">
+      <button id="toggleMic" class="ctrl-btn on" title="Mute/Unmute microphone">
+        <span class="ctrl-icon">&#127908;</span>
+        <span class="ctrl-label">Microphone</span>
+      </button>
+      <button id="toggleCam" class="ctrl-btn on" title="Camera on/off">
+        <span class="ctrl-icon">&#128249;</span>
+        <span class="ctrl-label">Camera</span>
+      </button>
+      <button id="shareScreen" class="ctrl-btn" title="Share your screen">
+        <span class="ctrl-icon">&#128187;</span>
+        <span class="ctrl-label">Share Screen</span>
+      </button>
+      <button id="endCall" class="ctrl-btn-leave" title="Leave meeting">
+        &#128222; Leave
+      </button>
+    </div>
+  </div>
+
+  <div id="notification" class="notification hidden"></div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/webrtc.js"></script>
+  <script src="../js/chat.js"></script>
+  <script src="../js/screenshare.js"></script>
+  <script src="../js/fileSharing.js"></script>
+  <script src="../js/meeting.js"></script>
+</body>
+</html>

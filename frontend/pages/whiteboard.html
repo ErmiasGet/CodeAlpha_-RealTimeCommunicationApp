@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whiteboard - EnawegaMeets</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/whiteboard.css">
+  <link rel="stylesheet" href="../css/dark-mode.css">
+</head>
+<body>
+  <div class="wb-container">
+    <div class="wb-toolbar">
+      <div class="wb-group">
+        <button id="penTool" class="wb-tool active" title="Pen">&#9998;</button>
+        <button id="eraserTool" class="wb-tool" title="Eraser">&#9673;</button>
+        <button id="textTool" class="wb-tool" title="Text">T</button>
+      </div>
+      <div class="wb-group">
+        <button id="undoBtn" class="wb-tool" title="Undo">&#8630;</button>
+        <button id="clearBoard" class="wb-tool" title="Clear all">&#128465;</button>
+      </div>
+      <div class="wb-group">
+        <span class="wb-label">Color</span>
+        <input type="color" id="colorPicker" value="#1a73e8">
+        <span class="wb-label">Size</span>
+        <input type="range" id="brushSize" min="1" max="20" value="3">
+        <span id="brushSizeValue">3</span>
+      </div>
+      <div class="wb-group">
+        <input type="text" id="wbRoomId" placeholder="Room ID" maxlength="8">
+        <button id="connectWB" class="btn btn-primary btn-sm">Sync</button>
+        <button id="disconnectWB" class="btn btn-secondary btn-sm hidden">Disconnect</button>
+      </div>
+    </div>
+
+    <canvas id="whiteboardCanvas"></canvas>
+
+    <div id="wbSyncStatus" class="wb-sync offline">Offline</div>
+  </div>
+
+  <div id="notification" class="notification hidden"></div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/whiteboard.js"></script>
+</body>
+</html>

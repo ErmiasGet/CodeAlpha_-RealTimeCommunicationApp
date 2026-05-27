@@ -1,0 +1,45 @@
+body.dark-mode {
+  --bg: #1a1a2e;
+  --bg-secondary: #0f0f1a;
+  --bg-tertiary: #2d2d4a;
+  --surface: #1a1a2e;
+  --text: #e8eaed;
+  --text-secondary: #9aa0a6;
+  --text-tertiary: #5f6368;
+  --border: #2d2d4a;
+  --border-light: #3d3d5c;
+  --primary-light: #1e1b4b;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .navbar { background: #1a1a2e; border-color: #2d2d4a; }
+body.dark-mode .hero { background: linear-gradient(180deg, #1a1a2e 0%, #1e1b4b 100%); }
+body.dark-mode .hero h1 { color: #e8eaed; }
+body.dark-mode .hero-image { border-color: #2d2d4a; }
+body.dark-mode .hero-image-placeholder { background: linear-gradient(135deg, #1e1b4b 0%, #2d1b4e 100%); color: #9aa0a6; }
+
+body.dark-mode .features { background: #0f0f1a; }
+body.dark-mode .feature-card { background: #1a1a2e; border-color: #2d2d4a; }
+body.dark-mode .feature-card:hover { border-color: transparent; }
+
+body.dark-mode .auth-page { background: #0f0f1a; }
+body.dark-mode .auth-card { background: #1a1a2e; border-color: #2d2d4a; }
+body.dark-mode .form-group input { background: #0f0f1a; color: #e8eaed; border-color: #2d2d4a; }
+body.dark-mode .form-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px #1e1b4b; }
+
+body.dark-mode .dashboard-hero { background: linear-gradient(135deg, #1e1b4b 0%, #2d1b4e 100%); }
+body.dark-mode .meeting-card { background: #1a1a2e; border-color: #2d2d4a; }
+body.dark-mode .meeting-card:hover { background: #2d2d4a; }
+body.dark-mode .action-tile { background: #1a1a2e; border-color: #2d2d4a; }
+body.dark-mode .action-tile:hover { border-color: var(--primary); }
+body.dark-mode .join-input-group { background: #0f0f1a; border-color: #2d2d4a; }
+body.dark-mode .join-input-group input { background: transparent; color: #e8eaed; }
+
+body.dark-mode .user-badge { background: #2d2d4a; }
+body.dark-mode .alert-error { background: #290b0a; border-color: #5c1a16; color: #f28b82; }
+body.dark-mode .footer { border-color: #2d2d4a; }
+body.dark-mode .btn-secondary { background: #2d2d4a; border-color: #3d3d5c; color: #e8eaed; }
+body.dark-mode .btn-secondary:hover { background: #3d3d5c; }
+body.dark-mode .btn-outline { color: #8ab4f8; border-color: #2d2d4a; }
+body.dark-mode .btn-outline:hover { background: #1e1b4b; border-color: var(--primary); }
