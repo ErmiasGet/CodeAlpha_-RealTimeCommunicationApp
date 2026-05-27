@@ -1,8 +1,13 @@
 const API_PORT = 5000;
 const origin = window.location.origin;
-const API_BASE = origin.startsWith('file://')
-  ? `http://localhost:${API_PORT}`
-  : origin.replace(/:\d+$/, '') + ':' + API_PORT;
+let API_BASE;
+if (origin.startsWith('file://')) {
+  API_BASE = `http://localhost:${API_PORT}`;
+} else if (window.location.port && window.location.port !== String(API_PORT)) {
+  API_BASE = origin.replace(/:\d+$/, '') + ':' + API_PORT;
+} else {
+  API_BASE = origin;
+}
 const API_URL = `${API_BASE}/api`;
 
 function getToken() { return localStorage.getItem('token'); }

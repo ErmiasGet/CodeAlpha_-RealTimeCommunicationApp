@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: realtime-collab-app
+    runtime: node
+    repo: https://github.com/your-username/CodeAlpha_-RealTimeCommunicationApp
+    plan: free
+    region: oregon
+    buildCommand: npm install --prefix backend && mkdir -p backend/uploads
+    startCommand: npm run start:backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
